@@ -1,4 +1,4 @@
-import 'package:ecommerce_app/views/pages/home_page.dart';
+import 'package:ecommerce_app/views/pages/custome_bottom_navbar.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -10,12 +10,12 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'E-Commerce App',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const HomePage(),
+      home: const CustomeBottomNavbar(),
     );
   }
 }
-
