@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ecommerce_app/models/product_item_model.dart';
 import 'package:flutter/material.dart';
 
@@ -18,17 +19,33 @@ class ProductItem extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
                 color: Colors.grey.shade200,
               ),
-              child: Image.network(productItem.imgUrl, fit: BoxFit.contain),
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: CachedNetworkImage(
+                  imageUrl: productItem.imgUrl,
+                  fit: BoxFit.contain,
+                  placeholder: (context, url) =>
+                      Center(child: CircularProgressIndicator.adaptive()),
+                  errorWidget: (context, url, error) =>
+                      Center(child: Icon(Icons.error, color: Colors.red)),
+                ),
+              ),
             ),
             Positioned(
               top: 8,
               right: 8,
-              child: IconButton(
-                onPressed: () {},
-                icon: Icon(
-                  productItem.isFavorite
-                      ? Icons.favorite
-                      : Icons.favorite_border,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Colors.white54,
+                  shape: BoxShape.circle,
+                ),
+                child: IconButton(
+                  onPressed: () {},
+                  icon: Icon(
+                    productItem.isFavorite
+                        ? Icons.favorite
+                        : Icons.favorite_border,
+                  ),
                 ),
               ),
             ),

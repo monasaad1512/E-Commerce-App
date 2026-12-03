@@ -1,10 +1,25 @@
+import 'package:ecommerce_app/models/home_carousel_item_model.dart';
 import 'package:ecommerce_app/models/product_item_model.dart';
+import 'package:ecommerce_app/utils/app_colors.dart';
 import 'package:ecommerce_app/views/widgets/product_item.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_carousel_widget/flutter_carousel_widget.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
+
+  initState() {
+    super.initState();
+    _tabController = TabController(length: 2, vsync: this);
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -53,8 +68,38 @@ class HomePage extends StatelessWidget {
                     ),
                   ],
                 ),
-
                 const SizedBox(height: 24),
+                TabBar(
+                  controller: _tabController,
+                  unselectedLabelColor: AppColors.grey,
+                  tabs: [
+                    Tab(text: 'Home'),
+                    Tab(text: 'Category'),
+                  ],
+                ),
+                const SizedBox(height: 24),
+                FlutterCarousel.builder(
+                  itemCount: dummyHomeCarouselItems.length,
+                  itemBuilder: (context, index, realIndex) => Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 16.0),
+                    child: CachedNetworkImage(
+                      imageUrl: dummyHomeCarouselItems[index].imgUrl,
+                      fit: BoxFit.fill,
+                      placeholder: (context, url) =>
+                          Center(child: CircularProgressIndicator.adaptive()),
+                      errorWidget: (context, url, error) =>
+                          Center(child: Icon(Icons.error, color: Colors.red)),
+                    ),
+                  ),
+                  options: FlutterCarouselOptions(
+                    height: 200,
+                    autoPlay: true,
+                    showIndicator: true,
+                    slideIndicator: CircularWaveSlideIndicator(),
+                  ),
+                ),
+                const SizedBox(height: 24),
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -85,7 +130,7 @@ class HomePage extends StatelessWidget {
                     mainAxisSpacing: 25,
                   ),
                   itemBuilder: (context, index) {
-                    return ProductItem(productItem: dummyProducts[index],);
+                    return ProductItem(productItem: dummyProducts[index]);
                   },
                 ),
               ],
