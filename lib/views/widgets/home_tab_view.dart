@@ -17,13 +17,16 @@ class HomeTabView extends StatelessWidget {
             itemCount: dummyHomeCarouselItems.length,
             itemBuilder: (context, index, realIndex) => Padding(
               padding: const EdgeInsetsDirectional.only(end: 16.0),
-              child: CachedNetworkImage(
-                imageUrl: dummyHomeCarouselItems[index].imgUrl,
-                fit: BoxFit.fill,
-                placeholder: (context, url) =>
-                    Center(child: CircularProgressIndicator.adaptive()),
-                errorWidget: (context, url, error) =>
-                    Center(child: Icon(Icons.error, color: Colors.red)),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: CachedNetworkImage(
+                  imageUrl: dummyHomeCarouselItems[index].imgUrl,
+                  fit: BoxFit.fill,
+                  placeholder: (context, url) =>
+                      Center(child: CircularProgressIndicator.adaptive()),
+                  errorWidget: (context, url, error) =>
+                      Center(child: Icon(Icons.error, color: Colors.red)),
+                ),
               ),
             ),
             options: FlutterCarouselOptions(
