@@ -14,6 +14,7 @@ class ProductsDetailsPage extends StatelessWidget {
     final size = MediaQuery.of(context).size;
     return BlocBuilder<ProductDetailsCubit, ProductDetailsState>(
       bloc: BlocProvider.of<ProductDetailsCubit>(context),
+      buildWhen: (previous, current) => current is! QuantityCounterLoaded,
       builder: (context, state) {
         if (state is ProductDetailsLoading) {
           return Scaffold(
@@ -67,20 +68,48 @@ class ProductsDetailsPage extends StatelessWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                              Text(product.name,style: Theme.of(context).textTheme.titleLarge),
-                              const SizedBox(height: 6,),
-                              Row(
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                Icon(Icons.star, color: AppColors.yellow,size: 25,),
-                                const SizedBox(width: 5,),
-                                Text(product.avargeRate.toString(),style: Theme.of(context).textTheme.titleMedium,),
-                              ],)
-                            ],),
-                            CounterWidget(),
-                          ],)
+                                  Text(
+                                    product.name,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.titleLarge,
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Row(
+                                    children: [
+                                      Icon(
+                                        Icons.star,
+                                        color: AppColors.yellow,
+                                        size: 25,
+                                      ),
+                                      const SizedBox(width: 5),
+                                      Text(
+                                        product.avargeRate.toString(),
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.titleMedium,
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                              BlocBuilder<ProductDetailsCubit, ProductDetailsState>(
+                                buildWhen: (previous, current) => current is QuantityCounterLoaded || current is ProductDetailsLoaded,
+                                builder: (context, state) {
+                                  if(state is QuantityCounterLoaded){
+                                    return CounterWidget(value: state.value, productId: product.id, cubit: BlocProvider.of<ProductDetailsCubit>(context));
+                                  }else if(state is ProductDetailsLoaded){
+                                    return CounterWidget(value: state.product.quantity, productId: product.id, cubit: BlocProvider.of<ProductDetailsCubit>(context));
+                                  }else{
+                                    return const SizedBox.shrink();
+                                  }
+                                },
+                              ),
+                            ],
+                          ),
                         ],
                       ),
                     ),

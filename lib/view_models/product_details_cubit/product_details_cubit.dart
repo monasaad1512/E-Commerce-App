@@ -15,4 +15,20 @@ class ProductDetailsCubit extends Cubit<ProductDetailsState> {
       emit(ProductDetailsLoaded(product: selectedProducts));
     });
   }
+
+  void incrementCounter(String id) {
+    final selectedIndex = dummyProducts.indexWhere((item) => item.id == id);
+    dummyProducts[selectedIndex] = dummyProducts[selectedIndex].copyWith(
+      quantity: dummyProducts[selectedIndex].quantity + 1,
+    );
+    emit(QuantityCounterLoaded(value: dummyProducts[selectedIndex].quantity));
+  }
+
+  void decrementCounter(String id) {
+    final selectedIndex = dummyProducts.indexWhere((item) => item.id == id);
+      dummyProducts[selectedIndex] = dummyProducts[selectedIndex].copyWith(
+      quantity: dummyProducts[selectedIndex].quantity - 1,
+    );
+    emit(QuantityCounterLoaded(value: dummyProducts[selectedIndex].quantity));
+    }
 }

@@ -1,10 +1,43 @@
+import 'package:ecommerce_app/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class CounterWidget extends StatelessWidget {
-  const CounterWidget({super.key});
+  final int value;
+  final String productId;
+  final dynamic cubit;
+  const CounterWidget({
+    super.key,
+    required this.value,
+    required this.productId,
+    this.cubit,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.grey2,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        child: Row(
+          children: [
+            IconButton(
+              onPressed: () => cubit.decrementCounter(productId),
+              icon: Icon(Icons.remove, size: 25, fontWeight: FontWeight.w500),
+            ),
+            Text(
+              value.toString(),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            IconButton(
+              onPressed: () => cubit.incrementCounter(productId),
+              icon: Icon(Icons.add, size: 25, fontWeight: FontWeight.w500),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
