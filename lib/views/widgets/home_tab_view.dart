@@ -82,7 +82,7 @@ class HomeTabView extends StatelessWidget {
                         Navigator.of(
                           context,
                           rootNavigator: true,
-                        ).pushNamed(AppRoutes.productDetailsRoute);
+                        ).pushNamed(AppRoutes.productDetailsRoute,arguments:state.products[index].id );
                       },
                       child: ProductItem(productItem: state.products[index]),
                     );

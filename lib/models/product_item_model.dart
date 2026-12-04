@@ -6,6 +6,7 @@ class ProductItemModel {
   final double price;
   final bool isFavorite;
   final String category;
+  final double avargeRate;
 
   ProductItemModel({
     required this.id,
@@ -16,6 +17,7 @@ class ProductItemModel {
     required this.price,
     this.isFavorite = false,
     required this.category,
+    this.avargeRate = 4.5,
   });
 }
 
@@ -23,8 +25,7 @@ List<ProductItemModel> dummyProducts = [
   ProductItemModel(
     id: '1',
     name: 'Black Shoes',
-    imgUrl:
-        'https://pngimg.com/d/men_shoes_PNG7475.png',
+    imgUrl: 'https://pngimg.com/d/men_shoes_PNG7475.png',
     price: 20,
     category: 'Shoes',
   ),
@@ -47,24 +48,21 @@ List<ProductItemModel> dummyProducts = [
   ProductItemModel(
     id: '4',
     name: 'Pack of Potatoes',
-    imgUrl:
-        'https://pngimg.com/d/potato_png2398.png',
+    imgUrl: 'https://pngimg.com/d/potato_png2398.png',
     price: 10,
     category: 'Groceries',
   ),
   ProductItemModel(
     id: '5',
     name: 'Pack of Onions',
-    imgUrl:
-        'https://pngimg.com/d/onion_PNG99213.png',
+    imgUrl: 'https://pngimg.com/d/onion_PNG99213.png',
     price: 10,
     category: 'Groceries',
   ),
   ProductItemModel(
     id: '6',
     name: 'Pack of Apples',
-    imgUrl:
-        'https://pngfre.com/wp-content/uploads/apple-43-1024x1015.png',
+    imgUrl: 'https://pngfre.com/wp-content/uploads/apple-43-1024x1015.png',
     price: 10,
     category: 'Fruits',
   ),
@@ -87,8 +85,7 @@ List<ProductItemModel> dummyProducts = [
   ProductItemModel(
     id: '9',
     name: 'Pack of Mangoes',
-    imgUrl:
-        'https://purepng.com/public/uploads/large/mango-tgy.png',
+    imgUrl: 'https://purepng.com/public/uploads/large/mango-tgy.png',
     price: 10,
     category: 'Fruits',
   ),

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class AppColors {
@@ -8,4 +7,5 @@ class AppColors {
   static const Color blue = Colors.blue;
   static const Color primary = Colors.deepPurple;
   static const Color white = Colors.white;
+  static const Color yellow = Colors.yellow;
 }
