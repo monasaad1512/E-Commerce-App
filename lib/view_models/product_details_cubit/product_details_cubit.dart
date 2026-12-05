@@ -7,7 +7,7 @@ part 'product_details_state.dart';
 class ProductDetailsCubit extends Cubit<ProductDetailsState> {
   ProductDetailsCubit() : super(ProductDetailsInitial());
 
-   ProductSize selectedSize = ProductSize.S;
+    ProductSize? selectedSize ;
    int quantity = 1;
 
   void getProductDetails(String id) {
@@ -24,7 +24,7 @@ class ProductDetailsCubit extends Cubit<ProductDetailsState> {
     emit(ProductAddingToCart());
     final cartItem = AddToCartModel(
       productId: productId,
-      size: selectedSize,
+      size: selectedSize!,
       quantity: quantity,
     );
     dummyCart.add(cartItem);

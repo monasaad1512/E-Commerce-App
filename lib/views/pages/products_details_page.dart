@@ -151,12 +151,16 @@ class ProductsDetailsPage extends StatelessWidget {
                                           right: 8.0,
                                         ),
                                         child: InkWell(
-                                          onTap: () => cubit.selectSize(size),
+                                          onTap: () {
+                                            cubit.selectSize(size);
+                                          },
 
                                           child: DecoratedBox(
                                             decoration: BoxDecoration(
                                               shape: BoxShape.circle,
-                                              color: cubit.selectedSize == size
+                                              color:
+                                                  state is SizeSelected &&
+                                                      state.size == size
                                                   ? Theme.of(
                                                       context,
                                                     ).primaryColor
@@ -173,8 +177,8 @@ class ProductsDetailsPage extends StatelessWidget {
                                                     .labelMedium!
                                                     .copyWith(
                                                       color:
-                                                          cubit.selectedSize ==
-                                                              size
+                                                          state is SizeSelected &&
+                                                              state.size == size
                                                           ? AppColors.white
                                                           : AppColors.black,
                                                     ),
@@ -255,8 +259,21 @@ class ProductsDetailsPage extends StatelessWidget {
                                     );
                                   } else {
                                     return ElevatedButton.icon(
-                                      onPressed: () =>
-                                          cubit.addToCart(product.id),
+                                      onPressed: () {
+                                        if (cubit.selectedSize != null) {
+                                          cubit.addToCart(product.id);
+                                        } else {
+                                          ScaffoldMessenger.of(
+                                            context,
+                                          ).showSnackBar(
+                                            const SnackBar(
+                                              content: Text(
+                                                'Please Select Size',
+                                              ),
+                                            ),
+                                          );
+                                        }
+                                      },
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor: AppColors.primary,
                                         foregroundColor: AppColors.white,
