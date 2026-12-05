@@ -1,3 +1,10 @@
+enum ProductSize{
+  S,
+  M,
+  L,
+  XL,
+}
+
 class ProductItemModel {
   final String id;
   final String name;
@@ -7,7 +14,7 @@ class ProductItemModel {
   final bool isFavorite;
   final String category;
   final double avargeRate;
-  final int quantity;
+ 
 
   ProductItemModel({
     required this.id,
@@ -19,7 +26,7 @@ class ProductItemModel {
     this.isFavorite = false,
     required this.category,
     this.avargeRate = 4.5,
-    this.quantity = 1,
+  
   });
 
   ProductItemModel copyWith({
@@ -31,7 +38,7 @@ class ProductItemModel {
     bool? isFavorite,
     String? category,
     double? avargeRate,
-    int? quantity,
+  
   }) {
     return ProductItemModel(
       id: id ?? this.id,
@@ -42,7 +49,7 @@ class ProductItemModel {
       isFavorite: isFavorite ?? this.isFavorite,
       category: category ?? this.category,
       avargeRate: avargeRate ?? this.avargeRate,
-      quantity: quantity ?? this.quantity,
+   
     );
   }
 }

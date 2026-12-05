@@ -1,10 +1,14 @@
 import 'package:bloc/bloc.dart';
+import 'package:ecommerce_app/models/add_to_cart_model.dart';
 import 'package:ecommerce_app/models/product_item_model.dart';
 
 part 'product_details_state.dart';
 
 class ProductDetailsCubit extends Cubit<ProductDetailsState> {
   ProductDetailsCubit() : super(ProductDetailsInitial());
+
+   ProductSize selectedSize = ProductSize.S;
+   int quantity = 1;
 
   void getProductDetails(String id) {
     emit(ProductDetailsLoading());
@@ -16,19 +20,31 @@ class ProductDetailsCubit extends Cubit<ProductDetailsState> {
     });
   }
 
-  void incrementCounter(String id) {
-    final selectedIndex = dummyProducts.indexWhere((item) => item.id == id);
-    dummyProducts[selectedIndex] = dummyProducts[selectedIndex].copyWith(
-      quantity: dummyProducts[selectedIndex].quantity + 1,
+  void addToCart(String productId) {
+    emit(ProductAddingToCart());
+    final cartItem = AddToCartModel(
+      productId: productId,
+      size: selectedSize,
+      quantity: quantity,
     );
-    emit(QuantityCounterLoaded(value: dummyProducts[selectedIndex].quantity));
+    dummyCart.add(cartItem);
+    Future.delayed(const Duration(seconds: 1), () {
+      emit(ProductAddedToCart(productId: productId));
+    });
+  }
+    void selectSize(ProductSize size) {
+      selectedSize = size;
+      emit(SizeSelected(size: size));
+    }
+
+    void incrementCounter(String id) {
+      quantity++;
+      emit(QuantityCounterLoaded(value: quantity));
+    }
+
+    void decrementCounter(String id) {
+      quantity--;
+      emit(QuantityCounterLoaded(value: quantity));
+    }
   }
 
-  void decrementCounter(String id) {
-    final selectedIndex = dummyProducts.indexWhere((item) => item.id == id);
-      dummyProducts[selectedIndex] = dummyProducts[selectedIndex].copyWith(
-      quantity: dummyProducts[selectedIndex].quantity - 1,
-    );
-    emit(QuantityCounterLoaded(value: dummyProducts[selectedIndex].quantity));
-    }
-}

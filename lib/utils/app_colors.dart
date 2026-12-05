@@ -6,6 +6,8 @@ class AppColors {
 
   static const Color green = Colors.green;
   static const Color black = Colors.black;
+    static const Color black45 = Colors.black45;
+
   static const Color blue = Colors.blue;
   static const Color primary = Colors.deepPurple;
   static const Color white = Colors.white;
