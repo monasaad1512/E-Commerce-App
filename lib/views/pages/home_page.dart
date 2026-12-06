@@ -28,76 +28,28 @@ class _HomePageState extends State<HomePage>
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        final homeCubit = HomeCubit();
-        homeCubit.getHomeData();
-        return homeCubit;
-      },
-      child: Scaffold(
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
-                      children: [
-                        CircleAvatar(
-                          radius: 30,
-                          backgroundImage: AssetImage(
-                            'assets/images/profile.jpg',
-                          ),
-                        ),
-                        SizedBox(width: 16),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Mona Saad',
-                              style: Theme.of(context).textTheme.labelLarge,
-                            ),
-                            Text(
-                              'Let\'s go shopping!',
-                              style: Theme.of(context).textTheme.labelSmall!
-                                  .copyWith(color: Colors.grey),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        IconButton(icon: Icon(Icons.search), onPressed: () {}),
-                        IconButton(
-                          icon: Icon(Icons.notifications),
-                          onPressed: () {},
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                TabBar(
-                  controller: _tabController,
-                  unselectedLabelColor: AppColors.grey,
-                  tabs: [
-                    Tab(text: 'Home'),
-                    Tab(text: 'Category'),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                Expanded(
-                  child: TabBarView(
-                    controller: _tabController,
-                    children: [HomeTabView(), CategoryTabView()],
-                  ),
-                ),
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        child: Column(
+          children: [
+          
+            TabBar(
+              controller: _tabController,
+              unselectedLabelColor: AppColors.grey,
+              tabs: [
+                Tab(text: 'Home'),
+                Tab(text: 'Category'),
               ],
             ),
-          ),
+            const SizedBox(height: 24),
+            Expanded(
+              child: TabBarView(
+                controller: _tabController,
+                children: [HomeTabView(), CategoryTabView()],
+              ),
+            ),
+          ],
         ),
       ),
     );

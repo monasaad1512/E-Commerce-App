@@ -1,10 +1,14 @@
+import 'package:ecommerce_app/view_models/cart_cubit/cart_cubit.dart';
+import 'package:ecommerce_app/view_models/home_cubit/home_cubit.dart';
 import 'package:ecommerce_app/views/pages/cart_page.dart';
 import 'package:ecommerce_app/views/pages/favourites_page.dart';
 import 'package:ecommerce_app/views/pages/home_page.dart';
 import 'package:ecommerce_app/views/pages/profile_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+
 class CustomeBottomNavbar extends StatefulWidget {
   const CustomeBottomNavbar({super.key});
 
@@ -14,79 +18,133 @@ class CustomeBottomNavbar extends StatefulWidget {
 
 class _CustomeBottomNavbarState extends State<CustomeBottomNavbar> {
   late final PersistentTabController _controller;
+  int selectedIndex = 0;
   @override
   initState() {
     super.initState();
     _controller = PersistentTabController();
   }
 
-  List<Widget> _buildScreens() {
-        return [
-          HomePage(),
-          CartPage(),
-          FavouritesPage(),
-          ProfilePage(),
-        ];
-    }
+  List<Widget> _buildScreens(BuildContext context) {
+    return [
+      BlocProvider(
+        create: (context) {
+          final homeCubit = HomeCubit();
+          homeCubit.getHomeData();
+          return homeCubit;
+        },
+        child: HomePage(),
+      ),
+      BlocProvider(
+        create: (context) {
+          final cubit = CartCubit();
+          cubit.getCartItems();
+          return cubit;
+        },
+        child: CartPage(),
+      ),
+      FavouritesPage(),
+      ProfilePage(),
+    ];
+  }
 
   List<PersistentBottomNavBarItem> _navBarsItems() {
-        return [
-            PersistentBottomNavBarItem(
-                icon: Icon(CupertinoIcons.home),
-                title: ("Home"),
-                activeColorPrimary: CupertinoColors.activeBlue,
-                inactiveColorPrimary: CupertinoColors.systemGrey,
-            ),
-            PersistentBottomNavBarItem(
-                icon: Icon(CupertinoIcons.cart),
-                title: ("Cart"),
-                activeColorPrimary: CupertinoColors.activeBlue,
-                inactiveColorPrimary: CupertinoColors.systemGrey,
-            ),
-            PersistentBottomNavBarItem(
-                icon: Icon(CupertinoIcons.heart),
-                title: ("Favorites"),
-                activeColorPrimary: CupertinoColors.activeBlue,
-                inactiveColorPrimary: CupertinoColors.systemGrey,
-            ),
-            PersistentBottomNavBarItem(
-                icon: Icon(CupertinoIcons.person),
-                title: ("Profile"),
-                activeColorPrimary: CupertinoColors.activeBlue,
-                inactiveColorPrimary: CupertinoColors.systemGrey,
-            ),
-        ];
-    }
+    return [
+      PersistentBottomNavBarItem(
+        icon: Icon(CupertinoIcons.home),
+        title: ("Home"),
+        activeColorPrimary: CupertinoColors.activeBlue,
+        inactiveColorPrimary: CupertinoColors.systemGrey,
+      ),
+      PersistentBottomNavBarItem(
+        icon: Icon(CupertinoIcons.cart),
+        title: ("Cart"),
+        activeColorPrimary: CupertinoColors.activeBlue,
+        inactiveColorPrimary: CupertinoColors.systemGrey,
+      ),
+      PersistentBottomNavBarItem(
+        icon: Icon(CupertinoIcons.heart),
+        title: ("Favorites"),
+        activeColorPrimary: CupertinoColors.activeBlue,
+        inactiveColorPrimary: CupertinoColors.systemGrey,
+      ),
+      PersistentBottomNavBarItem(
+        icon: Icon(CupertinoIcons.person),
+        title: ("Profile"),
+        activeColorPrimary: CupertinoColors.activeBlue,
+        inactiveColorPrimary: CupertinoColors.systemGrey,
+      ),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
-    return PersistentTabView(
+    return Scaffold(
+      appBar: AppBar(
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 8.0),
+          child: CircleAvatar(
+            radius: 30,
+            backgroundImage: AssetImage('assets/images/profile.jpg'),
+          ),
+        ),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Mona Saad', style: Theme.of(context).textTheme.labelLarge),
+            Text(
+              'Let\'s go shopping!',
+              style: Theme.of(
+                context,
+              ).textTheme.labelSmall!.copyWith(color: Colors.grey),
+            ),
+          ],
+        ),
+        actions: [
+          if (selectedIndex == 0) ...[
+            IconButton(icon: Icon(Icons.search), onPressed: () {}),
+            IconButton(icon: Icon(Icons.notifications), onPressed: () {}),
+          ] else if (selectedIndex == 1) ...[
+            IconButton(onPressed: () {}, icon: Icon(Icons.shopping_bag)),
+          ],
+        ],
+      ),
+      body: PersistentTabView(
         context,
         controller: _controller,
-        screens: _buildScreens(),
+        screens: _buildScreens(context),
         items: _navBarsItems(),
+        onItemSelected: (index) {
+          selectedIndex = index;
+        },
         confineInSafeArea: true,
         backgroundColor: Colors.white, // Default is Colors.white.
         handleAndroidBackButtonPress: true, // Default is true.
-        resizeToAvoidBottomInset: true, // This needs to be true if you want to move up the screen when keyboard appears. Default is true.
-        stateManagement: true, // Default is true.
-        hideNavigationBarWhenKeyboardShows: true, // Recommended to set 'resizeToAvoidBottomInset' as true while using this argument. Default is true.
+        resizeToAvoidBottomInset:
+            true, // This needs to be true if you want to move up the screen when keyboard appears. Default is true.
+        stateManagement: false, // Default is true.
+        hideNavigationBarWhenKeyboardShows:
+            true, // Recommended to set 'resizeToAvoidBottomInset' as true while using this argument. Default is true.
         decoration: NavBarDecoration(
           borderRadius: BorderRadius.circular(10.0),
           colorBehindNavBar: Colors.white,
         ),
         popAllScreensOnTapOfSelectedTab: true,
         popActionScreens: PopActionScreensType.all,
-        itemAnimationProperties: ItemAnimationProperties( // Navigation Bar's items animation properties.
+        itemAnimationProperties: ItemAnimationProperties(
+          // Navigation Bar's items animation properties.
           duration: Duration(milliseconds: 200),
           curve: Curves.ease,
         ),
-        screenTransitionAnimation: ScreenTransitionAnimation( // Screen transition animation on change of selected tab.
+        screenTransitionAnimation: ScreenTransitionAnimation(
+          // Screen transition animation on change of selected tab.
           animateTabTransition: true,
           curve: Curves.ease,
           duration: Duration(milliseconds: 200),
         ),
-        navBarStyle: NavBarStyle.style6, // Choose the nav bar style with this property.
+        navBarStyle:
+            NavBarStyle.style6, // Choose the nav bar style with this property.
+      ),
     );
   }
 }
