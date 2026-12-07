@@ -10,22 +10,24 @@ class AddToCartModel {
     required this.id,
     required this.size,
     required this.quantity,
-    required this.productItem
+    required this.productItem,
   });
 
   AddToCartModel copyWith({
     String? id,
     ProductSize? size,
     int? quantity,
-    ProductItemModel? productItem
+    ProductItemModel? productItem,
   }) {
     return AddToCartModel(
       id: id ?? this.id,
       size: size ?? this.size,
-      quantity: quantity ?? this.quantity, 
+      quantity: quantity ?? this.quantity,
       productItem: productItem ?? this.productItem,
     );
   }
+
+  double get totalPrice => productItem.price * quantity;
 }
 
 List<AddToCartModel> dummyCart = [];

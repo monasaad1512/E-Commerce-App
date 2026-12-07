@@ -8,8 +8,9 @@ final class CartLoading extends CartState {}
 
 final class CartLoaded extends CartState {
   final List<AddToCartModel> cartItems;
+  final double subtotal;
 
-  CartLoaded({required this.cartItems});
+  CartLoaded({required this.cartItems, required this.subtotal});
 }
 
 final class CartError extends CartState {
@@ -23,4 +24,10 @@ final class QuantityCounterLoaded extends CartState {
   final String id;
 
   QuantityCounterLoaded({required this.value, required this.id});
+}
+
+final class SubtotalUpdated extends CartState {
+  final double subtotal;
+
+  SubtotalUpdated({required this.subtotal});
 }

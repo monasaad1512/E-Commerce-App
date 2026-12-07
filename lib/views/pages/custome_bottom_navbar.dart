@@ -1,12 +1,9 @@
-import 'package:ecommerce_app/view_models/cart_cubit/cart_cubit.dart';
-import 'package:ecommerce_app/view_models/home_cubit/home_cubit.dart';
 import 'package:ecommerce_app/views/pages/cart_page.dart';
 import 'package:ecommerce_app/views/pages/favourites_page.dart';
 import 'package:ecommerce_app/views/pages/home_page.dart';
 import 'package:ecommerce_app/views/pages/profile_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class CustomeBottomNavbar extends StatefulWidget {
@@ -27,22 +24,8 @@ class _CustomeBottomNavbarState extends State<CustomeBottomNavbar> {
 
   List<Widget> _buildScreens(BuildContext context) {
     return [
-      BlocProvider(
-        create: (context) {
-          final homeCubit = HomeCubit();
-          homeCubit.getHomeData();
-          return homeCubit;
-        },
-        child: HomePage(),
-      ),
-      BlocProvider(
-        create: (context) {
-          final cubit = CartCubit();
-          cubit.getCartItems();
-          return cubit;
-        },
-        child: CartPage(),
-      ),
+      HomePage(),
+      CartPage(),
       FavouritesPage(),
       ProfilePage(),
     ];

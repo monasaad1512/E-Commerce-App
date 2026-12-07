@@ -9,7 +9,8 @@ class CartCubit extends Cubit<CartState> {
 
   void getCartItems() {
     emit(CartLoading());
-    emit(CartLoaded(cartItems: dummyCart));
+
+    emit(CartLoaded(cartItems: dummyCart, subtotal: _subtotal));
   }
 
   void incrementCounter(String id, [int? initialValue]) {
@@ -17,7 +18,10 @@ class CartCubit extends Cubit<CartState> {
       quantity = initialValue;
     }
     quantity++;
+    final index = dummyCart.indexWhere((item) => item.productItem.id == id);
+    dummyCart[index] = dummyCart[index].copyWith(quantity: quantity);
     emit(QuantityCounterLoaded(value: quantity, id: id));
+    emit(SubtotalUpdated(subtotal: _subtotal));
   }
 
   void decrementCounter(String id, [int? initialValue]) {
@@ -25,6 +29,14 @@ class CartCubit extends Cubit<CartState> {
       quantity = initialValue;
     }
     quantity--;
+    final index = dummyCart.indexWhere((item) => item.productItem.id == id);
+    dummyCart[index] = dummyCart[index].copyWith(quantity: quantity);
     emit(QuantityCounterLoaded(value: quantity, id: id));
+    emit(SubtotalUpdated(subtotal: _subtotal));
   }
+
+  double get _subtotal => dummyCart.fold<double>(
+    0,
+    (previous, item) => previous + item.productItem.price * item.quantity,
+  );
 }

@@ -53,35 +53,46 @@ class CartItemWidget extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    BlocBuilder<CartCubit, CartState>(
-                      bloc: cubit,
-                      buildWhen: (precious, current) =>
-                          current is QuantityCounterLoaded && current.id == cartItem.productItem.id,
-                      builder: (context, state) {
-                        if (state is QuantityCounterLoaded) {
-                          return CounterWidget(
+                BlocBuilder<CartCubit, CartState>(
+                  bloc: cubit,
+                  buildWhen: (precious, current) =>
+                      current is QuantityCounterLoaded &&
+                      current.id == cartItem.productItem.id,
+                  builder: (context, state) {
+                    if (state is QuantityCounterLoaded) {
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          CounterWidget(
                             value: state.value,
                             productId: cartItem.productItem.id,
                             cubit: cubit,
-                          );
-                        }
-                        return CounterWidget(
+                          ),
+                          Text(
+                            '\$ ${state.value * cartItem.productItem.price}',
+                            style: Theme.of(context).textTheme.headlineSmall!
+                                .copyWith(fontWeight: FontWeight.bold),
+                          ),
+                        ],
+                      );
+                    }
+                    return Row(
+                      children: [
+                        CounterWidget(
                           value: cartItem.quantity,
                           productId: cartItem.productItem.id,
                           cubit: cubit,
                           initialValue: cartItem.quantity,
-                        );
-                      },
-                    ),
-                    Text(
-                      '\$ ${cartItem.productItem.price}',
-                      style: Theme.of(context).textTheme.headlineMedium!
-                          .copyWith(fontWeight: FontWeight.bold),
-                    ),
-                  ],
+                        ),
+
+                        Text(
+                          '\$ ${cartItem.totalPrice.toStringAsFixed(1)}',
+                          style: Theme.of(context).textTheme.headlineSmall!
+                              .copyWith(fontWeight: FontWeight.bold),
+                        ),
+                      ],
+                    );
+                  },
                 ),
               ],
             ),
