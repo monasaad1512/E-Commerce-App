@@ -1,4 +1,5 @@
 import 'package:ecommerce_app/utils/app_colors.dart';
+import 'package:ecommerce_app/utils/app_routes.dart';
 import 'package:ecommerce_app/view_models/cart_cubit/cart_cubit.dart';
 import 'package:ecommerce_app/views/widgets/cart_item_widget.dart';
 import 'package:flutter/material.dart';
@@ -119,7 +120,11 @@ class CartPage extends StatelessWidget {
                           width: double.infinity,
                           height: 60,
                           child: ElevatedButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              Navigator.of(
+                                context,rootNavigator: true
+                              ).pushNamed(AppRoutes.checkoutRoute);
+                            },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Theme.of(context).primaryColor,
                             ),

@@ -1,0 +1,27 @@
+import 'package:ecommerce_app/utils/app_colors.dart';
+import 'package:flutter/material.dart';
+
+class EmptyShippingAndPayment extends StatelessWidget {
+  final String title;
+  const EmptyShippingAndPayment({super.key, required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: AppColors.grey,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+        child: Column(
+          children: [
+            Icon(Icons.add, size: 30),
+            Text(title, style: Theme.of(context).textTheme.labelLarge),
+          ],
+        ),
+      ),
+    );
+  }
+}
