@@ -1,5 +1,6 @@
 import 'package:ecommerce_app/utils/app_routes.dart';
 import 'package:ecommerce_app/view_models/product_details_cubit/product_details_cubit.dart';
+import 'package:ecommerce_app/views/pages/add_new_card_page.dart';
 import 'package:ecommerce_app/views/pages/checkout_page.dart';
 import 'package:ecommerce_app/views/pages/custome_bottom_navbar.dart';
 import 'package:ecommerce_app/views/pages/products_details_page.dart';
@@ -17,6 +18,11 @@ class AppRouter {
       case AppRoutes.checkoutRoute:
         return MaterialPageRoute(
           builder: (_) => const CheckoutPage(),
+          settings: settings,
+        );
+      case AppRoutes.addNewCardRoute:
+        return MaterialPageRoute(
+          builder: (_) => const AddNewCardPage(),
           settings: settings,
         );
       case AppRoutes.productDetailsRoute:

@@ -1,4 +1,5 @@
 import 'package:ecommerce_app/utils/app_colors.dart';
+import 'package:ecommerce_app/utils/app_routes.dart';
 import 'package:flutter/material.dart';
 
 class EmptyShippingAndPayment extends StatelessWidget {
@@ -7,19 +8,24 @@ class EmptyShippingAndPayment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: AppColors.grey,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-        child: Column(
-          children: [
-            Icon(Icons.add, size: 30),
-            Text(title, style: Theme.of(context).textTheme.labelLarge),
-          ],
+    return InkWell(
+      onTap: () {
+        Navigator.of(context).pushNamed(AppRoutes.addNewCardRoute);
+      },
+      child: Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: AppColors.grey,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+          child: Column(
+            children: [
+              Icon(Icons.add, size: 30),
+              Text(title, style: Theme.of(context).textTheme.labelLarge),
+            ],
+          ),
         ),
       ),
     );
