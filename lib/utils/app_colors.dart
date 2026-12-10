@@ -15,4 +15,5 @@ class AppColors {
   static const Color primary = Colors.deepPurple;
   static const Color white = Colors.white;
   static const Color yellow = Colors.yellow;
+  static const Color red = Colors.red;
 }
