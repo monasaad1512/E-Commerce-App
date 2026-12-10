@@ -1,13 +1,23 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:ecommerce_app/models/payment_card_model.dart';
 import 'package:ecommerce_app/utils/app_colors.dart';
 import 'package:ecommerce_app/view_models/checkout_cubit/checkout_cubit.dart';
 import 'package:ecommerce_app/views/widgets/checkout_headlines_item.dart';
 import 'package:ecommerce_app/views/widgets/empty_shipping_and_payment.dart';
+import 'package:ecommerce_app/views/widgets/payment_method_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CheckoutPage extends StatelessWidget {
   const CheckoutPage({super.key});
+
+  Widget _buildPaymentMethodItem(PaymentCardModel? chosenCard) {
+    if (chosenCard != null) {
+      return PaymentMethodItem(paymentCardModel: chosenCard, onItemTapped: () {  },);
+    } else {
+      return EmptyShippingAndPayment(title: 'Add Payment Method');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +46,7 @@ class CheckoutPage extends StatelessWidget {
                   return Center(child: Text(state.errMessage));
                 }
                 if (state is CheckoutLoaded) {
+                  final chosenPaymentCard = state.chossenPaymentCard;
                   return SafeArea(
                     child: SingleChildScrollView(
                       child: Padding(
@@ -139,9 +150,7 @@ class CheckoutPage extends StatelessWidget {
 
                             CheckoutHeadlinesItem(title: 'Payment Methods'),
                             const SizedBox(height: 16),
-                            EmptyShippingAndPayment(
-                              title: 'Add Payment Method',
-                            ),
+                            _buildPaymentMethodItem(chosenPaymentCard),
                             const SizedBox(height: 16),
 
                             Divider(color: AppColors.grey2),

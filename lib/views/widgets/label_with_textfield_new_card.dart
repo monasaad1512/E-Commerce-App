@@ -33,8 +33,11 @@ class _LabelWithTextfieldNewCardState extends State<LabelWithTextfieldNewCard> {
           ).textTheme.titleMedium!.copyWith(fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 16),
-        TextField(
+        TextFormField(
           controller: widget.controller,
+          validator: (value) => value == null || value.isEmpty
+              ? '${widget.label} cannot be empty'
+              : null,
           decoration: InputDecoration(
             prefixIcon: Icon(widget.icon),
             prefixIconColor: AppColors.grey,
@@ -44,6 +47,9 @@ class _LabelWithTextfieldNewCardState extends State<LabelWithTextfieldNewCard> {
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
               borderSide: BorderSide.none,
+            ),
+            errorBorder: OutlineInputBorder(
+              borderSide: BorderSide(color: AppColors.red),
             ),
           ),
         ),
