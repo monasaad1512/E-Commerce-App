@@ -1,5 +1,5 @@
 import 'package:ecommerce_app/utils/app_colors.dart';
-import 'package:ecommerce_app/view_models/add_new_card_cubit/add_new_card_cubit.dart';
+import 'package:ecommerce_app/view_models/add_new_card_cubit/payment_methods_cubit.dart';
 import 'package:ecommerce_app/views/widgets/label_with_textfield_new_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,7 +21,7 @@ class _AddNewCardPageState extends State<AddNewCardPage> {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = BlocProvider.of<AddNewCardCubit>(context);
+    final cubit = BlocProvider.of<PaymentMethodsCubit>(context);
     return Scaffold(
       appBar: AppBar(title: Text('Add New Card')),
       body: SafeArea(
@@ -66,7 +66,7 @@ class _AddNewCardPageState extends State<AddNewCardPage> {
                 SizedBox(
                   width: double.infinity,
                   height: 50,
-                  child: BlocConsumer<AddNewCardCubit, AddNewCardState>(
+                  child: BlocConsumer<PaymentMethodsCubit, PaymentMethodsState>(
                     bloc: cubit,
                     listenWhen: (previous, current) =>
                         current is AddNewCardSuccess ||

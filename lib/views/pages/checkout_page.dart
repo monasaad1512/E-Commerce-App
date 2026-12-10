@@ -1,9 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:ecommerce_app/models/payment_card_model.dart';
 import 'package:ecommerce_app/utils/app_colors.dart';
+import 'package:ecommerce_app/view_models/add_new_card_cubit/payment_methods_cubit.dart';
 import 'package:ecommerce_app/view_models/checkout_cubit/checkout_cubit.dart';
 import 'package:ecommerce_app/views/widgets/checkout_headlines_item.dart';
 import 'package:ecommerce_app/views/widgets/empty_shipping_and_payment.dart';
+import 'package:ecommerce_app/views/widgets/payment_method_bottom_sheet.dart';
 import 'package:ecommerce_app/views/widgets/payment_method_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,9 +13,34 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class CheckoutPage extends StatelessWidget {
   const CheckoutPage({super.key});
 
-  Widget _buildPaymentMethodItem(PaymentCardModel? chosenCard) {
+  Widget _buildPaymentMethodItem(
+    PaymentCardModel? chosenCard,
+    BuildContext context,
+  ) {
     if (chosenCard != null) {
-      return PaymentMethodItem(paymentCardModel: chosenCard, onItemTapped: () {  },);
+      return PaymentMethodItem(
+        paymentCardModel: chosenCard,
+        onItemTapped: () {
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            builder: (_) {
+              return SizedBox(
+                width: double.infinity,
+                height: MediaQuery.of(context).size.height * 0.65,
+                child: BlocProvider(
+                  create: (context) {
+                    final cubit = PaymentMethodsCubit();
+                    cubit.fetchPaymentMethods();
+                    return cubit;
+                  },
+                  child: PaymentMethodBottomSheet(),
+                ),
+              );
+            },
+          );
+        },
+      );
     } else {
       return EmptyShippingAndPayment(title: 'Add Payment Method');
     }
@@ -150,7 +177,7 @@ class CheckoutPage extends StatelessWidget {
 
                             CheckoutHeadlinesItem(title: 'Payment Methods'),
                             const SizedBox(height: 16),
-                            _buildPaymentMethodItem(chosenPaymentCard),
+                            _buildPaymentMethodItem(chosenPaymentCard, context),
                             const SizedBox(height: 16),
 
                             Divider(color: AppColors.grey2),

@@ -1,10 +1,10 @@
 import 'package:ecommerce_app/models/payment_card_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-part 'add_new_card_state.dart';
+part 'payment_methods_state.dart';
 
-class AddNewCardCubit extends Cubit<AddNewCardState> {
-  AddNewCardCubit() : super(AddNewCardInitial());
+class PaymentMethodsCubit extends Cubit<PaymentMethodsState> {
+  PaymentMethodsCubit() : super(AddNewCardInitial());
 
   void addNewCard(
     String cardNumber,
@@ -23,4 +23,14 @@ class AddNewCardCubit extends Cubit<AddNewCardState> {
     dummyPaymentCards.add(newCard);
     emit(AddNewCardSuccess());
   }
-}
+
+  void fetchPaymentMethods() {
+    emit(FetchingPaymentMethods());
+    if (dummyPaymentCards.isNotEmpty) {
+      emit(FetchedPaymentMethods(dummyPaymentCards));}
+      else{
+        emit(FetchPaymentMethodsError('No Payment Methods Found'));
+      }
+    }
+  }
+

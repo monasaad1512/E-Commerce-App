@@ -16,7 +16,7 @@ class PaymentMethodItem extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           color: AppColors.white,
-          border: Border.all(color: AppColors.grey),
+          border: Border.all(color: AppColors.grey3),
         ),
         child: ListTile(
           leading: CachedNetworkImage(

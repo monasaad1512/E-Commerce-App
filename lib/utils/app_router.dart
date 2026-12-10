@@ -1,5 +1,5 @@
 import 'package:ecommerce_app/utils/app_routes.dart';
-import 'package:ecommerce_app/view_models/add_new_card_cubit/add_new_card_cubit.dart';
+import 'package:ecommerce_app/view_models/add_new_card_cubit/payment_methods_cubit.dart';
 import 'package:ecommerce_app/view_models/product_details_cubit/product_details_cubit.dart';
 import 'package:ecommerce_app/views/pages/add_new_card_page.dart';
 import 'package:ecommerce_app/views/pages/checkout_page.dart';
@@ -24,7 +24,7 @@ class AppRouter {
       case AppRoutes.addNewCardRoute:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
-            create: (context) => AddNewCardCubit(),
+            create: (context) => PaymentMethodsCubit(),
             child: const AddNewCardPage(),
           ),
           settings: settings,
