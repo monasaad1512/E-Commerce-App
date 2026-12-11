@@ -44,7 +44,7 @@ class CheckoutPage extends StatelessWidget {
         },
       );
     } else {
-      return EmptyShippingAndPayment(title: 'Add Payment Method');
+      return EmptyShippingAndPayment(title: 'Add Payment Method', isPayment: true,);
     }
   }
 
@@ -88,7 +88,7 @@ class CheckoutPage extends StatelessWidget {
                             ),
                             const SizedBox(height: 16),
                             EmptyShippingAndPayment(
-                              title: 'Add Shipping Address',
+                              title: 'Add Shipping Address', isPayment: false,
                             ),
                             const SizedBox(height: 16),
 

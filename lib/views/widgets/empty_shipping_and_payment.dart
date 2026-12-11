@@ -6,16 +6,25 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class EmptyShippingAndPayment extends StatelessWidget {
   final String title;
-  const EmptyShippingAndPayment({super.key, required this.title});
+  final bool isPayment;
+  const EmptyShippingAndPayment({
+    super.key,
+    required this.title,
+    required this.isPayment,
+  });
 
   @override
   Widget build(BuildContext context) {
     final checkoutCubit = BlocProvider.of<CheckoutCubit>(context);
     return InkWell(
       onTap: () {
-        Navigator.of(context)
-            .pushNamed(AppRoutes.addNewCardRoute)
-            .then((value) => checkoutCubit.getCartItems());
+        if (isPayment) {
+          Navigator.of(context)
+              .pushNamed(AppRoutes.addNewCardRoute)
+              .then((value) => checkoutCubit.getCartItems());
+        } else {
+          Navigator.of(context).pushNamed(AppRoutes.chooseLocation);
+        }
       },
       child: Container(
         width: double.infinity,
