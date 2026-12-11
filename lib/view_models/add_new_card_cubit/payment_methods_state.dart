@@ -2,7 +2,7 @@ part of 'payment_methods_cubit.dart';
 
 sealed class PaymentMethodsState {}
 
-final class AddNewCardInitial extends PaymentMethodsState {}
+final class PaymntMethodsInitial extends PaymentMethodsState {}
 
 final class AddNewCardLoading extends PaymentMethodsState {}
 
@@ -26,4 +26,20 @@ final class FetchPaymentMethodsError extends PaymentMethodsState {
   final String errorMessage;
 
   FetchPaymentMethodsError(this.errorMessage);
+}
+
+final class PaymentMethodChosen extends PaymentMethodsState {
+  final PaymentCardModel chosenPayment;
+
+  PaymentMethodChosen(this.chosenPayment);
+}
+
+final class ConfirmPaymentLoading extends PaymentMethodsState {}
+
+final class ConfirmPaymentSuccess extends PaymentMethodsState {}
+
+final class ConfirmPaymentFailure extends PaymentMethodsState {
+  final String errorMessage;
+
+  ConfirmPaymentFailure(this.errorMessage);
 }

@@ -11,16 +11,13 @@ class PaymentMethodBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = BlocProvider.of<PaymentMethodsCubit>(context);
+    final paymentMethodsCubit = BlocProvider.of<PaymentMethodsCubit>(context);
+
     return SingleChildScrollView(
       child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.only(
-            left: 16.0,
-            right: 16,
-            top: 36,
-            bottom: 16,
-          ),
+              left: 16.0, right: 16.0, top: 36.0, bottom: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -29,27 +26,36 @@ class PaymentMethodBottomSheet extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 16),
-              BlocBuilder<PaymentMethodsCubit, PaymentMethodsState>(
-                bloc: cubit,
+              BlocBuilder(
+                bloc: paymentMethodsCubit,
                 buildWhen: (previous, current) =>
-                    current is FetchingPaymentMethods ||
                     current is FetchedPaymentMethods ||
-                    current is FetchPaymentMethodsError,
-                builder: (context, state) {
+                    current is FetchPaymentMethodsError ||
+                    current is FetchingPaymentMethods ||
+                    current is PaymentMethodChosen,
+                builder: (_, state) {
                   if (state is FetchingPaymentMethods) {
-                    return Center(child: CircularProgressIndicator());
-                  } else if (state is FetchedPaymentMethods) {
-                    final paymentCards = state.paymentCards;
+                    return const Center(
+                      child: CircularProgressIndicator.adaptive(),
+                    );
+                  } else if (state is FetchedPaymentMethods ||
+                      state is PaymentMethodChosen) {
+                    final paymentCards = state is FetchedPaymentMethods
+                        ? state.paymentCards
+                        : paymentMethodsCubit.availablePaymentCards;
                     return ListView.builder(
                       shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
                       itemCount: paymentCards.length,
-
+                      physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (_, index) {
                         final paymentCard = paymentCards[index];
                         return Card(
                           elevation: 0,
                           child: ListTile(
+                            onTap: () {
+                              paymentMethodsCubit
+                                  .changePaymentMethod(paymentCard.id);
+                            },
                             leading: DecoratedBox(
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(8),
@@ -57,54 +63,109 @@ class PaymentMethodBottomSheet extends StatelessWidget {
                               ),
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 6.0,
-                                  vertical: 8,
-                                ),
+                                    horizontal: 6.0, vertical: 8.0),
                                 child: CachedNetworkImage(
                                   imageUrl:
                                       'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/MasterCard_Logo.svg/1200px-MasterCard_Logo.svg.png',
-                                  height: 50,
                                   width: 50,
+                                  height: 50,
                                   fit: BoxFit.contain,
                                 ),
                               ),
                             ),
                             title: Text(paymentCard.cardNumber),
                             subtitle: Text(paymentCard.cardHolderName),
+                            trailing: BlocBuilder<PaymentMethodsCubit,
+                                PaymentMethodsState>(
+                              bloc: paymentMethodsCubit,
+                              buildWhen: (previous, current) =>
+                                  current is PaymentMethodChosen,
+                              builder: (context, state) {
+                                if (state is PaymentMethodChosen) {
+                                  final chosenPaymentMethod =
+                                      state.chosenPayment;
+                                  return Radio<String>(
+                                    value: paymentCard.id,
+                                    groupValue: chosenPaymentMethod.id,
+                                    onChanged: (id) {
+                                      paymentMethodsCubit
+                                          .changePaymentMethod(id!);
+                                    },
+                                  );
+                                } else {
+                                  return const SizedBox();
+                                }
+                              },
+                            ),
                           ),
                         );
                       },
                     );
                   } else if (state is FetchPaymentMethodsError) {
-                    return Center(child: Text(state.errorMessage));
+                    return Center(
+                      child: Text(state.errorMessage),
+                    );
                   } else {
-                    return SizedBox();
+                    return const SizedBox();
                   }
                 },
               ),
               const SizedBox(height: 8),
               InkWell(
-                onTap: () =>
-                    Navigator.of(context).pushNamed(AppRoutes.addNewCardRoute),
+                onTap: () {
+                  Navigator.of(context)
+                      .pushNamed(AppRoutes.addNewCardRoute,
+                          arguments: paymentMethodsCubit)
+                      .then(
+                        (value)  =>
+                             paymentMethodsCubit.fetchPaymentMethods(),
+                      );
+                },
                 child: Card(
                   elevation: 0,
                   child: ListTile(
                     leading: DecoratedBox(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppColors.grey2,
-                      ),
-                      child: const Padding(
-                        padding: EdgeInsets.all(4.0),
-                        child: Icon(Icons.add),
-                      ),
-                    ),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AppColors.grey2,
+                        ),
+                        child: const Padding(
+                          padding: EdgeInsets.all(4.0),
+                          child: Icon(Icons.add),
+                        )),
                     title: const Text('Add New Card'),
                   ),
                 ),
               ),
               const SizedBox(height: 24),
-              MainButton(text: 'Confirm Payment'),
+              BlocConsumer<PaymentMethodsCubit, PaymentMethodsState>(
+                bloc: paymentMethodsCubit,
+                listenWhen: (previous, current) =>
+                    current is ConfirmPaymentSuccess,
+                buildWhen: (previous, current) =>
+                    current is ConfirmPaymentLoading ||
+                    current is ConfirmPaymentSuccess ||
+                    current is ConfirmPaymentFailure,
+                listener: (context, state) {
+                  if (state is ConfirmPaymentSuccess) {
+                    Navigator.of(context).pop();
+                  }
+                },
+                builder: (context, state) {
+                  if (state is ConfirmPaymentLoading) {
+                    return MainButton(
+                      isLoading: true,
+                      onTap: null,
+                    );
+                  }
+                  return MainButton(
+                    text: 'Confirm Payemnt',
+                    onTap: () {
+                      paymentMethodsCubit.confirmPaymentMethod();
+                    },
+                  );
+                },
+              ),
             ],
           ),
         ),

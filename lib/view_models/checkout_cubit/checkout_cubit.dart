@@ -18,9 +18,9 @@ class CheckoutCubit extends Cubit<CheckoutState> {
       0,
       (previous, item) => previous + item.quantity,
     );
-    final PaymentCardModel? chossenPaymentCard = dummyPaymentCards.isNotEmpty
-        ? dummyPaymentCards.first
-        : null;
+    final PaymentCardModel? chossenPaymentCard = dummyPaymentCards.firstWhere(
+      (element) => element.isChosen ==true, orElse: () => dummyPaymentCards.first,
+    );
     emit(
       CheckoutLoaded(
         cartItems: cartItems,
