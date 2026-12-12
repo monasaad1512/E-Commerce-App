@@ -11,12 +11,14 @@ final class CheckoutLoaded extends CheckoutState {
   final double totalAmount;
   final int numOfProducts;
   final PaymentCardModel? chossenPaymentCard;
+  final LocationItemModel? chosenAddress;
 
   CheckoutLoaded({
     required this.cartItems,
     required this.totalAmount,
     required this.numOfProducts,
-    this.chossenPaymentCard
+    this.chossenPaymentCard,
+    required this.chosenAddress
   });
 }
 

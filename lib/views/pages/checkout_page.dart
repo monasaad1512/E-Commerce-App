@@ -1,6 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:ecommerce_app/models/location_item_model.dart';
 import 'package:ecommerce_app/models/payment_card_model.dart';
 import 'package:ecommerce_app/utils/app_colors.dart';
+import 'package:ecommerce_app/utils/app_routes.dart';
 import 'package:ecommerce_app/view_models/add_new_card_cubit/payment_methods_cubit.dart';
 import 'package:ecommerce_app/view_models/checkout_cubit/checkout_cubit.dart';
 import 'package:ecommerce_app/views/widgets/checkout_headlines_item.dart';
@@ -44,7 +46,52 @@ class CheckoutPage extends StatelessWidget {
         },
       );
     } else {
-      return EmptyShippingAndPayment(title: 'Add Payment Method', isPayment: true,);
+      return EmptyShippingAndPayment(
+        title: 'Add Payment Method',
+        isPayment: true,
+      );
+    }
+  }
+
+  Widget _buildShippingItem(
+    LocationItemModel? chosenAddress,
+    BuildContext context,
+  ) {
+    if (chosenAddress != null) {
+      return Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: CachedNetworkImage(
+              imageUrl: chosenAddress.imgUrl,
+              width: 140,
+              height: 100,
+              fit: BoxFit.cover,
+            ),
+          ),
+          const SizedBox(width: 24),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                chosenAddress.city,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              Text(
+                '${chosenAddress.city}, ${chosenAddress.country}',
+                style: Theme.of(
+                  context,
+                ).textTheme.labelLarge!.copyWith(color: AppColors.grey),
+              ),
+            ],
+          ),
+        ],
+      );
+    } else {
+      return const EmptyShippingAndPayment(
+        title: 'Add shipping address',
+        isPayment: false,
+      );
     }
   }
 
@@ -76,6 +123,7 @@ class CheckoutPage extends StatelessWidget {
                 }
                 if (state is CheckoutLoaded) {
                   final chosenPaymentCard = state.chossenPaymentCard;
+                  final chosenAddress = state.chosenAddress;
                   return SafeArea(
                     child: SingleChildScrollView(
                       child: Padding(
@@ -84,12 +132,14 @@ class CheckoutPage extends StatelessWidget {
                           children: [
                             CheckoutHeadlinesItem(
                               title: 'Address',
-                              onTap: () {},
+                              onTap: () {
+                                Navigator.of(
+                                  context,
+                                ).pushNamed(AppRoutes.chooseLocation).then((value) => cubit.getCartItems());
+                              },
                             ),
                             const SizedBox(height: 16),
-                            EmptyShippingAndPayment(
-                              title: 'Add Shipping Address', isPayment: false,
-                            ),
+                            _buildShippingItem(chosenAddress, context),
                             const SizedBox(height: 16),
 
                             CheckoutHeadlinesItem(
