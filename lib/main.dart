@@ -1,4 +1,5 @@
 import 'package:ecommerce_app/utils/app_router.dart';
+import 'package:ecommerce_app/utils/app_routes.dart';
 import 'package:ecommerce_app/views/pages/custome_bottom_navbar.dart';
 import 'package:flutter/material.dart';
 
@@ -16,7 +17,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const CustomeBottomNavbar(),
+      initialRoute: AppRoutes.loginRoute,
       onGenerateRoute: AppRouter.onGenerateRoute,
     );
   }

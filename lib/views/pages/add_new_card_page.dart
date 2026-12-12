@@ -1,6 +1,6 @@
 import 'package:ecommerce_app/utils/app_colors.dart';
 import 'package:ecommerce_app/view_models/add_new_card_cubit/payment_methods_cubit.dart';
-import 'package:ecommerce_app/views/widgets/label_with_textfield_new_card.dart';
+import 'package:ecommerce_app/views/widgets/label_with_textfield.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -32,33 +32,33 @@ class _AddNewCardPageState extends State<AddNewCardPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                LabelWithTextfieldNewCard(
+                LabelWithTextfield(
                   label: 'Card Number',
                   controller: _textEditingController,
-                  icon: Icons.credit_card,
+                  prefixIcon: Icons.credit_card,
                   hintText: 'Enter Card Number',
                 ),
                 const SizedBox(height: 20),
-                LabelWithTextfieldNewCard(
+                LabelWithTextfield(
                   label: 'Card Holder Name',
                   controller: _cardHolderNameController,
-                  icon: Icons.person,
+                  prefixIcon: Icons.person,
                   hintText: 'Enter Card Holder Name',
                 ),
                 const SizedBox(height: 20),
 
-                LabelWithTextfieldNewCard(
+                LabelWithTextfield(
                   label: 'Expiry Date',
                   controller: _expiryDateController,
-                  icon: Icons.date_range,
+                  prefixIcon: Icons.date_range,
                   hintText: 'Enter Expiry Date',
                 ),
                 const SizedBox(height: 20),
 
-                LabelWithTextfieldNewCard(
+                LabelWithTextfield(
                   label: 'CVV',
                   controller: _cvvController,
-                  icon: Icons.password,
+                  prefixIcon: Icons.password,
                   hintText: 'Enter  CVV',
                 ),
 
