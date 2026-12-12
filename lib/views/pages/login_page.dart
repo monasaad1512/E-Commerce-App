@@ -1,4 +1,5 @@
 import 'package:ecommerce_app/utils/app_colors.dart';
+import 'package:ecommerce_app/utils/app_routes.dart';
 import 'package:ecommerce_app/views/widgets/label_with_textfield.dart';
 import 'package:ecommerce_app/views/widgets/main_button.dart';
 import 'package:ecommerce_app/views/widgets/social_media_button.dart';
@@ -71,7 +72,9 @@ class _LoginPageState extends State<LoginPage> {
                 MainButton(
                   text: 'Login',
                   onTap: () {
-                    if (_formKey.currentState!.validate()) {}
+                    if (_formKey.currentState!.validate()) {
+                      Navigator.of(context).pushNamed(AppRoutes.homeRoute);
+                    }
                   },
                 ),
                 const SizedBox(height: 8),
@@ -80,7 +83,11 @@ class _LoginPageState extends State<LoginPage> {
                   child: Column(
                     children: [
                       TextButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.of(
+                            context,
+                          ).pushNamed(AppRoutes.registerRoute);
+                        },
                         child: Text('Don\'t have an account? Register'),
                       ),
                       const SizedBox(height: 8),
