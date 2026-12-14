@@ -24,26 +24,26 @@ class SocialMediaButton extends StatelessWidget {
       onTap: onTap,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          border: Border.all(color: AppColors.grey2),
+          border: Border.all(
+            color: AppColors.grey2,
+          ),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Padding(
           padding: const EdgeInsets.all(16.0),
-          child: isLoading
-              ? const CircularProgressIndicator.adaptive()
-              : Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CachedNetworkImage(
-                      imageUrl: imgUrl!,
-                      width: 25,
-                      height: 25,
-                      fit: BoxFit.fill,
-                    ),
-                    const SizedBox(width: 16),
-                    Text(text!),
-                  ],
-                ),
+          child: isLoading ? const CircularProgressIndicator.adaptive() : Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CachedNetworkImage(
+                imageUrl: imgUrl!,
+                width: 25,
+                height: 25,
+                fit: BoxFit.fill,
+              ),
+              const SizedBox(width: 16),
+              Text(text!),
+            ],
+          ),
         ),
       ),
     );

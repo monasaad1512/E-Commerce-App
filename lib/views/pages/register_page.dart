@@ -80,7 +80,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       if (state is AuthDone) {
                         Navigator.of(context).pushNamed(AppRoutes.homeRoute);
                       } else if (state is AuthError) {
-                         ScaffoldMessenger.of(context).showSnackBar(
+                        ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text(state.errMessage)),
                         );
                       }
@@ -125,12 +125,36 @@ class _RegisterPageState extends State<RegisterPage> {
                               .copyWith(color: AppColors.grey),
                         ),
                         const SizedBox(height: 16),
-
-                        SocialMediaButton(
-                          text: 'Signup with Google',
-                          imgUrl:
-                              'https://cdn1.iconfinder.com/data/icons/google-s-logo/150/Google_Icons-09-512.png',
-                          onTap: () {},
+                        BlocConsumer<AuthCubit, AuthState>(
+                          listenWhen: (previous, current) =>
+                              current is GoogleAuthDone ||
+                              current is GoogleAuthError,
+                          listener: (context, state) {
+                            if (state is GoogleAuthDone) {
+                              Navigator.of(
+                                context,
+                              ).pushNamed(AppRoutes.homeRoute);
+                            } else if (state is GoogleAuthError) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text(state.message)),
+                              );
+                            }
+                          },
+                          buildWhen: (previous, current) =>
+                              current is GoogleAuthDone ||
+                              current is GoogleAuthError ||
+                              current is GoogleAuthenticating,
+                          builder: (context, state) {
+                            if (state is GoogleAuthenticating) {
+                              return SocialMediaButton(isLoading: true);
+                            }
+                            return SocialMediaButton(
+                              text: 'Signup with Google',
+                              imgUrl:
+                                  'https://cdn1.iconfinder.com/data/icons/google-s-logo/150/Google_Icons-09-512.png',
+                              onTap: () async => cubit.authenticateWithGoogle(),
+                            );
+                          },
                         ),
                         const SizedBox(height: 16),
 

@@ -12,7 +12,20 @@
           "package_name": "com.example.ecommerce_app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "224759789199-r1kd4jph1favhvffvjo6p9pojqd6ut13.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.ecommerce_app",
+            "certificate_hash": "2d11149f3e7c69bcec9894a6e7d918b89ba6587b"
+          }
+        },
+        {
+          "client_id": "224759789199-akg38ca05eoemv9ossbkdd6pbe4770dc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDLdw5c6xu4YXQVzsymOFKO-ixXyCh8LXo"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "224759789199-akg38ca05eoemv9ossbkdd6pbe4770dc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "224759789199-aohiimmm1t44salv4pdd228f8h7r5jvh.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.ecommerceApp"
+              }
+            }
+          ]
         }
       }
     }
