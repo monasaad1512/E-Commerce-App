@@ -51,4 +51,14 @@ class AuthCubit extends Cubit<AuthState> {
       emit(AuthDone());
     }
   }
+
+  Future<void> logout() async {
+    emit(AuthLoggingOut());
+    try {
+      await authServices.logout();
+      emit(AuthLoggedOut());
+    } catch (e) {
+      emit(AuthLogOutError(e.toString()));
+    }
+  }
 }
