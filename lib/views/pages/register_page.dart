@@ -100,6 +100,7 @@ class _RegisterPageState extends State<RegisterPage> {
                             await cubit.registerWithEmailAndPassword(
                               emailController.text,
                               passwordController.text,
+                              usernameController.text
                             );
                           }
                         },

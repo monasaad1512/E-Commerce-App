@@ -1,4 +1,7 @@
+import 'package:ecommerce_app/models/user_data.dart';
 import 'package:ecommerce_app/services/auth_services.dart';
+import 'package:ecommerce_app/services/firestore_services.dart';
+import 'package:ecommerce_app/utils/api_paths.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'auth_state.dart';
@@ -7,6 +10,7 @@ class AuthCubit extends Cubit<AuthState> {
   AuthCubit() : super(AuthInitial());
 
   final AuthServices authServices = AuthServicesImpl();
+  final firestoreServices = FirestoreServices.instance;
 
   Future<void> loginWithEmailAndPassword(String email, String password) async {
     emit(AuthLoading());
@@ -28,6 +32,7 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> registerWithEmailAndPassword(
     String email,
     String password,
+    String userName,
   ) async {
     emit(AuthLoading());
     try {
@@ -36,6 +41,7 @@ class AuthCubit extends Cubit<AuthState> {
         password,
       );
       if (result) {
+        await _saveUserData(email, userName);
         emit(AuthDone());
       } else {
         emit(AuthError('Login Failed'));
@@ -43,6 +49,20 @@ class AuthCubit extends Cubit<AuthState> {
     } catch (e) {
       emit(AuthError(e.toString()));
     }
+  }
+
+  Future<void> _saveUserData(String email, String userName) async {
+    final currentUser = authServices.currentUser();
+    final userData = UserData(
+      id: currentUser!.uid,
+      userName: userName,
+      email: email,
+      createdAt: DateTime.now().toIso8601String(),
+    );
+    await firestoreServices.setData(
+      path: ApiPaths.users(userData.id),
+      data: userData.toMap(),
+    );
   }
 
   void checkAuth() {
@@ -62,7 +82,7 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-    Future<void> authenticateWithGoogle() async {
+  Future<void> authenticateWithGoogle() async {
     emit(const GoogleAuthenticating());
     try {
       final result = await authServices.signInWithGoogle();
@@ -76,7 +96,7 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-   Future<void> authenticateWithFacebook() async {
+  Future<void> authenticateWithFacebook() async {
     emit(const FacebookAuthenticating());
     try {
       final result = await authServices.signInWithFacbook();
