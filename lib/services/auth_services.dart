@@ -1,11 +1,14 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 abstract class AuthServices {
   Future<bool> loginWithEmailAndPassword(String email, String password);
   Future<bool> registerWithEmailAndPassword(String email, String password);
   Future<bool> signInWithGoogle();
+  Future<bool> signInWithFacbook();
+
   User? currentUser();
   Future<void> logout();
 }
@@ -51,6 +54,7 @@ class AuthServicesImpl implements AuthServices {
   @override
   Future<void> logout() async {
     await GoogleSignIn.instance.signOut();
+    await FacebookAuth.instance.logOut();
     await _firebaseAuth.signOut();
   }
 
@@ -67,6 +71,23 @@ class AuthServicesImpl implements AuthServices {
 
     final userCredential = await _firebaseAuth.signInWithCredential(credential);
 
+    if (userCredential.user != null) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  @override
+  Future<bool> signInWithFacbook() async {
+    final loginResults = await FacebookAuth.instance.login();
+    if (loginResults.status != LoginStatus.success) {
+      return false;
+    }
+    final credential = FacebookAuthProvider.credential(
+      loginResults.accessToken!.toString(),
+    );
+    final userCredential = await _firebaseAuth.signInWithCredential(credential);
     if (userCredential.user != null) {
       return true;
     } else {
