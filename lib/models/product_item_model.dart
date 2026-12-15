@@ -1,3 +1,6 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'dart:convert';
+
 enum ProductSize{
   S,
   M,
@@ -52,6 +55,34 @@ class ProductItemModel {
    
     );
   }
+
+  Map<String, dynamic> toMap() {
+    return <String, dynamic>{
+      'id': id,
+      'name': name,
+      'imgUrl': imgUrl,
+      'description': description,
+      'price': price,
+      'isFavorite': isFavorite,
+      'category': category,
+      'avargeRate': avargeRate,
+    };
+  }
+
+  factory ProductItemModel.fromMap(Map<String, dynamic> map,String documentId) {
+    return ProductItemModel(
+      id: documentId,
+      name: map['name'] as String,
+      imgUrl: map['imgUrl'] as String,
+      description: map['description'] as String,
+      price: map['price'] as double,
+      isFavorite: map['isFavorite'] as bool,
+      category: map['category'] as String,
+      avargeRate: map['avargeRate'] as double,
+    );
+  }
+
+
 }
 
 List<ProductItemModel> dummyProducts = [
