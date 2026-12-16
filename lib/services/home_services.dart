@@ -12,7 +12,7 @@ class HomeServicesImpl implements HomeServices {
   Future<List<ProductItemModel>> fetchProducts() async {
     final result = await firestoreServices.getCollection<ProductItemModel>(
       path: ApiPaths.products(),
-      builder: (data, documentId) => ProductItemModel.fromMap(data, documentId),
+      builder: (data, documentId) => ProductItemModel.fromMap(data,),
     );
     return result;
   }

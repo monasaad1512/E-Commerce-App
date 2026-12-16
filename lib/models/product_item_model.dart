@@ -1,11 +1,26 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
 
-enum ProductSize{
+enum ProductSize {
   S,
   M,
   L,
-  XL,
+  XL;
+
+  static ProductSize fromString(String size) {
+    switch (size.toUpperCase()) {
+      case 'S':
+        return ProductSize.S;
+      case 'M':
+        return ProductSize.M;
+      case 'L':
+        return ProductSize.L;
+      case 'XL':
+        return ProductSize.XL;
+      default:
+        return ProductSize.S;
+    }
+  }
 }
 
 class ProductItemModel {
@@ -17,7 +32,6 @@ class ProductItemModel {
   final bool isFavorite;
   final String category;
   final double avargeRate;
- 
 
   ProductItemModel({
     required this.id,
@@ -29,7 +43,6 @@ class ProductItemModel {
     this.isFavorite = false,
     required this.category,
     this.avargeRate = 4.5,
-  
   });
 
   ProductItemModel copyWith({
@@ -41,7 +54,6 @@ class ProductItemModel {
     bool? isFavorite,
     String? category,
     double? avargeRate,
-  
   }) {
     return ProductItemModel(
       id: id ?? this.id,
@@ -52,7 +64,6 @@ class ProductItemModel {
       isFavorite: isFavorite ?? this.isFavorite,
       category: category ?? this.category,
       avargeRate: avargeRate ?? this.avargeRate,
-   
     );
   }
 
@@ -69,9 +80,11 @@ class ProductItemModel {
     };
   }
 
-  factory ProductItemModel.fromMap(Map<String, dynamic> map,String documentId) {
+  factory ProductItemModel.fromMap(
+    Map<String, dynamic> map,
+  ) {
     return ProductItemModel(
-      id: documentId,
+      id:map['id'] ?? '',
       name: map['name'] as String,
       imgUrl: map['imgUrl'] as String,
       description: map['description'] as String,
@@ -81,8 +94,6 @@ class ProductItemModel {
       avargeRate: map['avargeRate'] as double,
     );
   }
-
-
 }
 
 List<ProductItemModel> dummyProducts = [

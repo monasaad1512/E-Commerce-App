@@ -30,6 +30,10 @@ final class ProductAddedToCart extends ProductDetailsState {
 
   ProductAddedToCart({required this.productId});
 }
+final class ProductAddToCartError extends ProductDetailsState {
+  final String message;
+  ProductAddToCartError(this.message);
+}
 final class ProductDetailsError extends ProductDetailsState {
   final String errorMessage;
 
