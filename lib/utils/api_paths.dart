@@ -5,4 +5,8 @@ class ApiPaths {
 
   static String products() => 'products/';
   static String product(String productId) => 'products/$productId';
+
+  static String announcements() => 'announcements/';
+  static String categories() => 'categories/';
+
 }

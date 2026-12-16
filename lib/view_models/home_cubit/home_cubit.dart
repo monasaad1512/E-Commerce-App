@@ -13,7 +13,7 @@ class HomeCubit extends Cubit<HomeState> {
     emit(HomeLoading());
     try {
       final products = await homeServices.fetchProducts();
-      final carouselItems = dummyHomeCarouselItems;
+      final carouselItems = await homeServices.fetchCarouselItems();
       emit(HomeLoaded(products: products, homeCarouselItems: carouselItems));
     } catch (e) {
       emit(HomeError(message: e.toString()));

@@ -1,6 +1,10 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
+
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
 
 import 'package:ecommerce_app/utils/app_colors.dart';
-import 'package:flutter/material.dart';
 
 class CategoryModel {
   final String id;
@@ -16,6 +20,28 @@ class CategoryModel {
      this.bgColor = AppColors.primary,
      this.textColor = AppColors.white,
   });
+
+  Map<String, dynamic> toMap() {
+    return <String, dynamic>{
+      'id': id,
+      'name': name,
+      'productsCount': productsCount,
+      'bgColor': bgColor.value,
+      'textColor': textColor.value,
+    };
+  }
+
+  factory CategoryModel.fromMap(Map<String, dynamic> map) {
+    return CategoryModel(
+      id: map['id'] as String,
+      name: map['name'] as String,
+      productsCount: map['productsCount'] as int,
+      bgColor: Color(map['bgColor'] as int),
+      textColor: Color(map['textColor'] as int),
+    );
+  }
+
+
 }
 
 List<CategoryModel> dummyCategories = [
